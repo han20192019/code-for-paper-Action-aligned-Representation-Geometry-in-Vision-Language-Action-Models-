@@ -1,0 +1,4 @@
+python script_1_formal.py
+python script_2_formal.py
+python script_multinomial_1_formal.py
+python script_multinomial_2_formal.py
