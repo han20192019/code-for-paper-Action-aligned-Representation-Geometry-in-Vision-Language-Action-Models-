@@ -100,13 +100,6 @@ The local OpenPI README documents the NC objective, configuration fields, normal
 Its local `README.md` gives the installation, preprocessing, baseline, and training commands. Setting the NC coefficient to zero produces the matched diffusion-policy baseline.
 
 
-The repository distinguishes between:
-
-- **Raw data and checkpoints:** downloaded separately because of their size and original distribution terms.
-- **Processed analysis data:** stored under `data/figures/` to support inspection and plot regeneration without full retraining.
-
-No private absolute dataset paths or experiment-tracking accounts are required by the consolidated diffusion-policy workflow.
-
 ## Computational resources
 
 The full training experiments used two NVIDIA A100 SXM4 GPUs (80 GB each), 16 CPU cores, and 200 GB of system memory. Lightweight release checks, unit tests, and processed-data plotting do not require the full training hardware.
