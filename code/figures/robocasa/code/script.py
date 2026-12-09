@@ -6,36 +6,26 @@ import matplotlib.pyplot as plt
 # Config
 # ============================================================
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIGURE6_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-DATA_DIR = os.path.join(FIGURE6_ROOT, "data")
-OUTPUT_DIR = os.path.join(FIGURE6_ROOT, "output")
+ROBOCASA_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+REPOSITORY_ROOT = os.path.abspath(os.path.join(ROBOCASA_ROOT, "..", "..", ".."))
+DATA_DIR = os.path.join(REPOSITORY_ROOT, "data", "figures", "robocasa", "data")
+OUTPUT_DIR = os.path.join(ROBOCASA_ROOT, "output")
 
-SAVE_STEM = os.path.join(OUTPUT_DIR, "robocasa_data_scaling_geometry_average")
+NPY_DIR = os.path.join(DATA_DIR, "all_tasks")
+SAVE_STEM = os.path.join(OUTPUT_DIR, "robocasa_data_scaling_geometry")
 
 DEMO_FRACS = np.array([0.01, 0.02, 0.05, 0.07, 0.10, 0.50, 0.90, 1.00])
 
-TASKS = [
-    {
-        "name": "coffee_setup_mug",
-        "npy_dir": os.path.join(DATA_DIR, "coffee_setup_mug"),
-        "success_rate": np.array([0.05, 0.10, 0.25, 0.50, 0.55, 0.65, 0.80, 0.80]),
-    },
-    {
-        "name": "get_toasted_bread",
-        "npy_dir": os.path.join(DATA_DIR, "get_toasted_bread"),
-        "success_rate": np.array([0.01, 0.06, 0.15, 0.22, 0.12, 0.36, 0.23, 0.13]),
-    },
-    {
-        "name": "navigate_kitchen",
-        "npy_dir": os.path.join(DATA_DIR, "navigate_kitchen"),
-        "success_rate": np.array([0.10, 0.20, 0.20, 0.40, 0.50, 0.70, 0.80, 0.80]),
-    },
-    {
-        "name": "all_tasks",
-        "npy_dir": os.path.join(DATA_DIR, "all_tasks"),
-        "success_rate": np.array([0.03, 0.067, 0.12, 0.18, 0.18, 0.55, 0.64, 0.65]),
-    },
-]
+SUCCESS_RATE = np.array([
+    0.03,
+    0.067,
+    0.12,
+    0.18,
+    0.18,
+    0.55,
+    0.64,
+    0.65,
+])
 
 METRICS = {
     "NC1":  {"key": "all_nc1_k2", "direction": "lower"},
@@ -118,38 +108,20 @@ def normalize_metric(y, direction):
 
 
 # ============================================================
-# Load NC metrics and average across tasks
+# Load NC metrics
 # ============================================================
-metric_quality_per_task = []
-geometry_per_task = []
-success_per_task = []
+plots = np.load(os.path.join(NPY_DIR, "plots_dict.npy"), allow_pickle=True).item()
 
-for task in TASKS:
-    plots = np.load(os.path.join(task["npy_dir"], "plots_dict.npy"), allow_pickle=True).item()
+metric_quality = {}
 
-    metric_quality = {}
-    for name, cfg in METRICS.items():
-        y = np.asarray(plots[cfg["key"]], dtype=float)
-        metric_quality[name] = normalize_metric(y, cfg["direction"])
+for name, cfg in METRICS.items():
+    y = np.asarray(plots[cfg["key"]], dtype=float)
+    metric_quality[name] = normalize_metric(y, cfg["direction"])
 
-    geometry_score_task = np.mean(
-        np.stack([metric_quality[name] for name in METRICS.keys()], axis=0),
-        axis=0,
-    )
-
-    metric_quality_per_task.append(metric_quality)
-    geometry_per_task.append(geometry_score_task)
-    success_per_task.append(np.asarray(task["success_rate"], dtype=float))
-
-metric_quality_avg = {}
-for name in METRICS.keys():
-    metric_quality_avg[name] = np.mean(
-        np.stack([task_metrics[name] for task_metrics in metric_quality_per_task], axis=0),
-        axis=0,
-    )
-
-geometry_score = np.mean(np.stack(geometry_per_task, axis=0), axis=0)
-SUCCESS_RATE = np.mean(np.stack(success_per_task, axis=0), axis=0)
+geometry_score = np.mean(
+    np.stack([metric_quality[name] for name in METRICS.keys()], axis=0),
+    axis=0,
+)
 
 # ============================================================
 # Plot
@@ -164,7 +136,7 @@ ax = axes[0]
 for name in METRICS.keys():
     ax.plot(
         DEMO_FRACS,
-        metric_quality_avg[name],
+        metric_quality[name],
         marker="o",
         markersize=3.0,
         linewidth=1.05,

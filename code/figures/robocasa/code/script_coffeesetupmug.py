@@ -6,24 +6,25 @@ import matplotlib.pyplot as plt
 # Config
 # ============================================================
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIGURE6_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-DATA_DIR = os.path.join(FIGURE6_ROOT, "data")
-OUTPUT_DIR = os.path.join(FIGURE6_ROOT, "output")
+ROBOCASA_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+REPOSITORY_ROOT = os.path.abspath(os.path.join(ROBOCASA_ROOT, "..", "..", ".."))
+DATA_DIR = os.path.join(REPOSITORY_ROOT, "data", "figures", "robocasa", "data")
+OUTPUT_DIR = os.path.join(ROBOCASA_ROOT, "output")
 
-NPY_DIR = os.path.join(DATA_DIR, "all_tasks")
-SAVE_STEM = os.path.join(OUTPUT_DIR, "robocasa_data_scaling_geometry")
+NPY_DIR = os.path.join(DATA_DIR, "coffee_setup_mug")
+SAVE_STEM = os.path.join(OUTPUT_DIR, "robocasa_data_scaling_geometry_coffee_setup_mug")
 
 DEMO_FRACS = np.array([0.01, 0.02, 0.05, 0.07, 0.10, 0.50, 0.90, 1.00])
 
 SUCCESS_RATE = np.array([
-    0.03,
-    0.067,
-    0.12,
-    0.18,
-    0.18,
+    0.05,
+    0.10,
+    0.25,
+    0.50,
     0.55,
-    0.64,
     0.65,
+    0.80,
+    0.80,
 ])
 
 METRICS = {

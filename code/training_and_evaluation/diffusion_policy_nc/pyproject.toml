@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nc-diffusion-policy"
+version = "0.1.0"
+description = "NC-inspired regularization for continuous-action diffusion policies"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "PyYAML>=6.0",
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "diffusers>=0.25",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+tracking = ["wandb>=0.16"]
+libero = [
+  "tensorflow-cpu>=2.15",
+  "tensorflow-datasets>=4.9",
+  "clip @ git+https://github.com/openai/CLIP.git",
+]
+test = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["nc_dp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

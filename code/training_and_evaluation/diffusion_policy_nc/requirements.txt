@@ -1,0 +1,11 @@
+numpy>=1.24
+PyYAML>=6.0
+torch>=2.1
+torchvision>=0.16
+diffusers>=0.25
+tqdm>=4.66
+
+# Optional for LIBERO:
+# tensorflow-cpu>=2.15
+# tensorflow-datasets>=4.9
+# git+https://github.com/openai/CLIP.git

@@ -1,23 +1,37 @@
 # Code for *Action-Aligned Representation Geometry in Vision-Language-Action Models*
 
-This repository contains the primary training, evaluation, and analysis code for our paper, *Action-Aligned Representation Geometry in Vision-Language-Action Models*.
+Official code release for the paper *Action-Aligned Representation Geometry in Vision-Language-Action Models*.
 
-## Repository Structure
+## Repository structure
 
-- `code/training_and_evaluation/` contains scripts for training, evaluating, and performing NC analysis on four representative vision-language-action (VLA) models.
-- `data/figures/` contains the processed data and scripts required to reproduce the main figures in the paper. Before running a script, please place the required data files in the corresponding script directory.
+| Directory | Contents |
+|---|---|
+| `code/training_and_evaluation/openpi/` | OpenPI training, evaluation, and representation analysis |
+| `code/training_and_evaluation/openvla/` | OpenVLA training, evaluation, and representation analysis |
+| `code/training_and_evaluation/baku/` | BAKU training, evaluation, and representation analysis |
+| `code/training_and_evaluation/vqbet/` | VQ-BeT training, evaluation, and representation analysis |
+| `code/training_and_evaluation/diffusion_policy_nc/` | NC-regularized diffusion policy for LIBERO-GOAL and ManiSkill |
+| `code/figures/` | Figure and analysis scripts |
+| `data/figures/` | Processed source data |
 
-## Dataset
+Each policy family retains its own dependencies and upstream project structure. Model-specific instructions are provided within the corresponding directory.
 
-The raw LIBERO dataset can be downloaded from [Hugging Face](https://huggingface.co/datasets/openvla/modified_libero_rlds).
+## Quick check
 
-## Computational Resources
+The top-level dispatcher lists the available model workflows and validates the release structure without downloading datasets or checkpoints:
 
-For training, we used:
+```bash
+python run.py list
+python run.py check
+```
 
-- Two NVIDIA A100 SXM4 GPUs with 80 GB of memory each
-- 16 CPU cores
-- 200 GB of system memory
+The capsule entry point `code/run` provides the same check.
 
-Training may require substantial computational resources. To facilitate reproduction without retraining the models, we provide the processed data required to generate each figure in the `data/figures/` directory.
+## Data
+
+The modified LIBERO RLDS dataset is available from [Hugging Face](https://huggingface.co/datasets/openvla/modified_libero_rlds). Raw datasets and model checkpoints are not duplicated in this repository.
+
+## Computational resources
+
+The full training experiments used two NVIDIA A100 SXM4 GPUs (80 GB each), 16 CPU cores, and 200 GB of system memory.
 

@@ -1,9 +1,17 @@
-message = (
-    "Please download the code and data to a GPU-enabled machine for replication. "
-    "We recommend at least two NVIDIA A100 SXM4 GPUs with 80 GB of memory each, "
-    "16 CPU cores, and 200 GB of system memory for training."
-)
+"""Compatibility entry point for capsule-style execution."""
 
-with open("hardware_requirements.txt", "w", encoding="utf-8") as file:
-    file.write(message + "\n")
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from run import main  # noqa: E402
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 

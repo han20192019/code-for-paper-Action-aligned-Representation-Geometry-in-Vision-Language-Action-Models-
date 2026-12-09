@@ -1,0 +1,55 @@
+panel,policy,benchmark,figure_task_label,source_task_label,visual_encoder,training_demonstrations,regularization_weight,condition,mean_success_pct,reported_dispersion_pct,dispersion_type,statistic_scope,source
+b,OpenPI (FAST),LIBERO,SPATIAL,SPATIAL,,,0,Baseline,88.33,0.58,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,OBJECT,OBJECT,,,0,Baseline,93.67,2.08,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,GOAL,GOAL,,,0,Baseline,57.33,5.51,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,LONG,LONG,,,0,Baseline,56.67,8.08,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,Mean,Mean,,,0,Baseline,74.00,2.54,unspecified_in_source_table,across_suite_mean,image(4).webp
+b,OpenPI (FAST),LIBERO,SPATIAL,SPATIAL,,,0.01,NC-inspired regularization,88.67,2.52,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,OBJECT,OBJECT,,,0.01,NC-inspired regularization,94.67,1.15,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,GOAL,GOAL,,,0.01,NC-inspired regularization,70.00,6.08,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,LONG,LONG,,,0.01,NC-inspired regularization,68.33,1.15,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,Mean,Mean,,,0.01,NC-inspired regularization,80.42,1.04,unspecified_in_source_table,across_suite_mean,image(4).webp
+b,OpenPI (FAST),LIBERO,SPATIAL,SPATIAL,,,0.02,NC-inspired regularization,88.33,0.58,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,OBJECT,OBJECT,,,0.02,NC-inspired regularization,93.33,2.08,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,GOAL,GOAL,,,0.02,NC-inspired regularization,73.67,4.04,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,LONG,LONG,,,0.02,NC-inspired regularization,58.33,7.57,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,Mean,Mean,,,0.02,NC-inspired regularization,78.42,2.13,unspecified_in_source_table,across_suite_mean,image(4).webp
+b,OpenPI (FAST),LIBERO,SPATIAL,SPATIAL,,,0.05,NC-inspired regularization,92.67,2.52,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,OBJECT,OBJECT,,,0.05,NC-inspired regularization,95.00,1.00,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,GOAL,GOAL,,,0.05,NC-inspired regularization,70.33,1.15,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,LONG,LONG,,,0.05,NC-inspired regularization,63.67,1.53,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,Mean,Mean,,,0.05,NC-inspired regularization,80.42,0.38,unspecified_in_source_table,across_suite_mean,image(4).webp
+b,OpenPI (FAST),LIBERO,SPATIAL,SPATIAL,,,0.1,NC-inspired regularization,91.67,2.52,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,OBJECT,OBJECT,,,0.1,NC-inspired regularization,95.33,0.58,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,GOAL,GOAL,,,0.1,NC-inspired regularization,67.33,4.51,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,LONG,LONG,,,0.1,NC-inspired regularization,51.67,2.31,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,Mean,Mean,,,0.1,NC-inspired regularization,76.50,1.09,unspecified_in_source_table,across_suite_mean,image(4).webp
+b,OpenPI (FAST),LIBERO,SPATIAL,SPATIAL,,,0.2,NC-inspired regularization,92.67,2.52,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,OBJECT,OBJECT,,,0.2,NC-inspired regularization,94.33,0.58,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,GOAL,GOAL,,,0.2,NC-inspired regularization,70.67,3.06,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,LONG,LONG,,,0.2,NC-inspired regularization,57.33,5.77,unspecified_in_source_table,suite,image(4).webp
+b,OpenPI (FAST),LIBERO,Mean,Mean,,,0.2,NC-inspired regularization,78.75,1.32,unspecified_in_source_table,across_suite_mean,image(4).webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,100,,Baseline,20.00,3.00,sample_sd_n3,suite,table_a_data_scaling.webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,100,,NC-inspired regularization,59.00,3.61,sample_sd_n3,suite,table_a_data_scaling.webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,200,,Baseline,55.33,0.58,sample_sd_n3,suite,table_a_data_scaling.webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,200,,NC-inspired regularization,87.00,3.00,sample_sd_n3,suite,table_a_data_scaling.webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,300,,Baseline,73.09,3.00,sample_sd_n3,suite,table_a_data_scaling.webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,300,,NC-inspired regularization,86.67,2.89,sample_sd_n3,suite,table_a_data_scaling.webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,400,,Baseline,82.33,1.53,sample_sd_n3,suite,table_a_data_scaling.webp
+c,Diffusion policy,LIBERO-GOAL,LIBERO-GOAL,LIBERO-GOAL,,400,,NC-inspired regularization,91.67,4.04,sample_sd_n3,suite,table_a_data_scaling.webp
+d,Diffusion policy,ManiSkill,Peg insertion,Peg insertion,DINOv2,,,Baseline,27.33,0.47,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Peg insertion,Peg insertion,DINOv2,,,NC-inspired regularization,27.67,1.25,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Place cube,Place cube,DINOv2,,,Baseline,47.00,0.82,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Place cube,Place cube,DINOv2,,,NC-inspired regularization,56.67,1.89,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Pull tool,Pull tool,DINOv2,,,Baseline,10.67,1.25,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Pull tool,Pull tool,DINOv2,,,NC-inspired regularization,11.33,2.05,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Long horizon,Push cube,DINOv2,,,Baseline,77.60,3.40,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Long horizon,Push cube,DINOv2,,,NC-inspired regularization,88.10,0.90,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Peg insertion,Peg insertion,ResNet,,,Baseline,0.00,0.00,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Peg insertion,Peg insertion,ResNet,,,NC-inspired regularization,3.67,0.94,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Place cube,Place cube,ResNet,,,Baseline,43.67,1.70,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Place cube,Place cube,ResNet,,,NC-inspired regularization,51.33,0.94,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Pull tool,Pull tool,ResNet,,,Baseline,1.00,0.82,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Pull tool,Pull tool,ResNet,,,NC-inspired regularization,12.00,0.82,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Long horizon,Push cube,ResNet,,,Baseline,0.30,0.00,unspecified_in_source_table,task,table_b_domain_shift.webp
+d,Diffusion policy,ManiSkill,Long horizon,Push cube,ResNet,,,NC-inspired regularization,37.37,0.68,unspecified_in_source_table,task,table_b_domain_shift.webp
