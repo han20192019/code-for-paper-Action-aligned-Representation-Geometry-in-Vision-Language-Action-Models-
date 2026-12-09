@@ -64,10 +64,6 @@ Set `--nc-weight 0` for the matched baseline. Reported multi-seed comparisons us
 
 The NC weight is held constant through epoch 20 and then linearly decayed over a 300-epoch horizon. The main entry points are `train.py`, `nc_dp/action_groups.py`, and `nc_dp/nc_regularization.py`.
 
-## Data layout
-
-ManiSkill inputs are NumPy mapping archives containing `end_frames`, `all_actions`, `all_agent_pose`, and `all_images`. LIBERO inputs are deterministic, unshuffled RLDS/TFDS training splits. Dataset files are not redistributed here.
-
 Run the unit tests with:
 
 ```bash

@@ -58,12 +58,11 @@ This organization supports two reproduction levels: full model retraining from t
 
 ## NC-regularized OpenPI
 
-`code/training_and_evaluation/openpi/nc_regularization/` is a complete source-only OpenPI fork for NC-regularized π₀-FAST fine-tuning. The extension is intentionally narrow and leaves standard inference and policy serving unchanged:
+`code/training_and_evaluation/openpi/nc_regularization/` is a complete source-only OpenPI fork for NC-regularized π₀-FAST fine-tuning. 
 
 - The FAST tokenizer returns ground-truth action-token class IDs and an aligned action-token mask during training.
 - Data transforms carry this metadata into the OpenPI observation structure.
 - NC1 and generalized-NC2 are computed on final hidden states associated with valid ground-truth action tokens.
-- Prompt, state, padding, delimiter, and out-of-range token positions are excluded from the NC statistics.
 - The training loop logs imitation loss, NC1, GNC2, valid-token count, represented-class count, NC loss, and total loss.
 - Setting `nc_loss_weight=0` recovers the matched imitation-only objective.
 
@@ -85,25 +84,21 @@ uv run pytest src/openpi/models/pi0_fast_nc_test.py \
   src/openpi/transforms_test.py
 ```
 
-The local OpenPI README documents the NC objective, configuration fields, normalization step, training command, baseline command, and upstream attribution. The neighboring `for_evaluation/` and `analysis_nc_spatial/` directories retain the paper's evaluation and saved-representation analysis workflows.
+The local OpenPI README documents the NC objective, configuration fields, normalization step, training command, baseline command, and upstream attribution. 
 
 ## NC-regularized diffusion policy
 
-`code/training_and_evaluation/diffusion_policy_nc/` is a consolidated release rather than a collection of task-specific experiment copies. It includes:
+`code/training_and_evaluation/diffusion_policy_nc/` includes:
 
 - The differentiable NC1 and generalized-NC2 objectives.
 - Deterministic offline action grouping and fixed action-centroid assignments.
 - ManiSkill NumPy and LIBERO RLDS dataset adapters.
 - DINOv2 and ResNet-18 visual encoders and a conditional 1D diffusion U-Net.
-- Paper configurations for LIBERO-GOAL and four ManiSkill tasks.
 - Command-line overrides for seeds, demonstration budgets, regularization weights, encoders, and data paths.
 - Unit tests for action grouping, NC regularization, and temporal output shapes.
 
 Its local `README.md` gives the installation, preprocessing, baseline, and training commands. Setting the NC coefficient to zero produces the matched diffusion-policy baseline.
 
-## Data
-
-The modified LIBERO RLDS dataset is available from [Hugging Face](https://huggingface.co/datasets/openvla/modified_libero_rlds). The OpenPI release consumes LeRobot-formatted datasets after normalization statistics are computed. ManiSkill demonstrations should be provided in the format described by the diffusion-policy release. Other policy families retain the data conventions of their upstream implementations.
 
 The repository distinguishes between:
 
@@ -111,14 +106,6 @@ The repository distinguishes between:
 - **Processed analysis data:** stored under `data/figures/` to support inspection and plot regeneration without full retraining.
 
 No private absolute dataset paths or experiment-tracking accounts are required by the consolidated diffusion-policy workflow.
-
-## Outputs and reproducibility
-
-- Diffusion-policy runs save resolved configurations, epoch metrics, normalization statistics, model state, EMA state, optimizer state, and scheduler state.
-- OpenPI runs use the standard OpenPI checkpoint layout and expose separate imitation, NC, and total training metrics.
-- Figure workflows write generated artifacts to their local output directories.
-- Released comparisons use explicit seeds where applicable; stochastic training can still produce small numerical differences across hardware and library versions.
-- The top-level structural check does not download data, initialize large models, or require a GPU.
 
 ## Computational resources
 
