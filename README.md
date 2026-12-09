@@ -6,6 +6,7 @@ Official code release for the paper *Action-Aligned Representation Geometry in V
 
 - Training and evaluation workflows for OpenPI, OpenVLA, BAKU, VQ-BeT, and diffusion policies.
 - Neural-collapse and action-alignment analysis code for intermediate or final policy representations.
+- A source-only OpenPI fork implementing NC regularization for π₀-FAST action-token representations.
 - A self-contained NC-regularized diffusion-policy release for LIBERO-GOAL and ManiSkill.
 - Processed source data and plotting scripts for reproducing the paper's analyses without retraining every policy.
 - A lightweight top-level dispatcher that exposes the available workflows and checks the release layout.
@@ -14,7 +15,7 @@ Official code release for the paper *Action-Aligned Representation Geometry in V
 
 | Policy or component | Training | Evaluation and analysis |
 |---|---|---|
-| OpenPI | `code/training_and_evaluation/openpi/for_training/` | `for_evaluation/`, `analysis_nc_spatial/` |
+| OpenPI | `code/training_and_evaluation/openpi/nc_regularization/` | `for_evaluation/`, `analysis_nc_spatial/`; original task scripts remain in `for_training/` |
 | OpenVLA | `code/training_and_evaluation/openvla/training_code/` | `evaluation_code/`, `analysis_nc/` |
 | BAKU | `code/training_and_evaluation/baku/baku_training/` | `baku_evaluation_finallayer/`, `baku_evaluation_middlelayer/`, `analysis_nc/` |
 | VQ-BeT | `code/training_and_evaluation/vqbet/for_training/` | `for_evaluation/`, `analysis_nc/` |
@@ -33,11 +34,13 @@ python run.py check
 python run.py --help
 ```
 
-`list` prints the policy-family workflow map. `check` verifies that the expected training directories, NC implementation, and released configurations are present. Running `code/run` without arguments performs the same lightweight check for capsule-style execution.
+`list` prints the policy-family workflow map. `check` verifies that the expected training directories, both NC implementations, focused OpenPI tests, and released configurations are present. Running `code/run` without arguments performs the same lightweight check for capsule-style execution.
 
-The diffusion-policy release additionally provides a portable test target:
+After installing the corresponding model environment, the dispatcher exposes focused tests and training entry points for both NC releases:
 
 ```bash
+python run.py test-openpi
+python run.py train-openpi -- --help
 python run.py test-diffusion
 python run.py train-diffusion -- --help
 ```
@@ -52,6 +55,37 @@ python run.py train-diffusion -- --help
 6. **Regenerate plots when needed.** Plotting scripts are under `code/figures/`; their processed inputs are mirrored under `data/figures/`.
 
 This organization supports two reproduction levels: full model retraining from the policy directories, or lightweight verification of analyses and plots from the released processed data.
+
+## NC-regularized OpenPI
+
+`code/training_and_evaluation/openpi/nc_regularization/` is a complete source-only OpenPI fork for NC-regularized π₀-FAST fine-tuning. The extension is intentionally narrow and leaves standard inference and policy serving unchanged:
+
+- The FAST tokenizer returns ground-truth action-token class IDs and an aligned action-token mask during training.
+- Data transforms carry this metadata into the OpenPI observation structure.
+- NC1 and generalized-NC2 are computed on final hidden states associated with valid ground-truth action tokens.
+- Prompt, state, padding, delimiter, and out-of-range token positions are excluded from the NC statistics.
+- The training loop logs imitation loss, NC1, GNC2, valid-token count, represented-class count, NC loss, and total loss.
+- Setting `nc_loss_weight=0` recovers the matched imitation-only objective.
+
+The fork retains OpenPI's package structure, lightweight client, training and serving scripts, examples, documentation, lock file, and upstream licenses. Its main NC implementation and focused test are:
+
+- `src/openpi/models/pi0_fast.py`
+- `src/openpi/models/pi0_fast_nc_test.py`
+- `src/openpi/models/tokenizer.py`
+- `src/openpi/transforms.py`
+
+From the NC release directory, install the locked environment and run the focused validation with:
+
+```bash
+cd code/training_and_evaluation/openpi/nc_regularization
+GIT_LFS_SKIP_SMUDGE=1 uv sync --frozen
+GIT_LFS_SKIP_SMUDGE=1 uv pip install -e .
+uv run pytest src/openpi/models/pi0_fast_nc_test.py \
+  src/openpi/models/tokenizer_test.py \
+  src/openpi/transforms_test.py
+```
+
+The local OpenPI README documents the NC objective, configuration fields, normalization step, training command, baseline command, and upstream attribution. The neighboring `for_evaluation/` and `analysis_nc_spatial/` directories retain the paper's evaluation and saved-representation analysis workflows.
 
 ## NC-regularized diffusion policy
 
@@ -69,7 +103,7 @@ Its local `README.md` gives the installation, preprocessing, baseline, and train
 
 ## Data
 
-The modified LIBERO RLDS dataset is available from [Hugging Face](https://huggingface.co/datasets/openvla/modified_libero_rlds). ManiSkill demonstrations should be provided in the format described by the diffusion-policy release. Other policy families retain the data conventions of their upstream implementations.
+The modified LIBERO RLDS dataset is available from [Hugging Face](https://huggingface.co/datasets/openvla/modified_libero_rlds). The OpenPI release consumes LeRobot-formatted datasets after normalization statistics are computed. ManiSkill demonstrations should be provided in the format described by the diffusion-policy release. Other policy families retain the data conventions of their upstream implementations.
 
 The repository distinguishes between:
 
@@ -81,6 +115,7 @@ No private absolute dataset paths or experiment-tracking accounts are required b
 ## Outputs and reproducibility
 
 - Diffusion-policy runs save resolved configurations, epoch metrics, normalization statistics, model state, EMA state, optimizer state, and scheduler state.
+- OpenPI runs use the standard OpenPI checkpoint layout and expose separate imitation, NC, and total training metrics.
 - Figure workflows write generated artifacts to their local output directories.
 - Released comparisons use explicit seeds where applicable; stochastic training can still produce small numerical differences across hardware and library versions.
 - The top-level structural check does not download data, initialize large models, or require a GPU.
@@ -88,6 +123,3 @@ No private absolute dataset paths or experiment-tracking accounts are required b
 ## Computational resources
 
 The full training experiments used two NVIDIA A100 SXM4 GPUs (80 GB each), 16 CPU cores, and 200 GB of system memory. Lightweight release checks, unit tests, and processed-data plotting do not require the full training hardware.
-
-
-

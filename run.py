@@ -11,11 +11,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TRAINING_ROOT = ROOT / "code/training_and_evaluation"
+OPENPI_NC_ROOT = TRAINING_ROOT / "openpi/nc_regularization"
 DIFFUSION_ROOT = TRAINING_ROOT / "diffusion_policy_nc"
 FIGURE6_SCRIPT = ROOT / "code/figures/figure6_nc_regularization/plot.py"
 
 WORKFLOWS = (
-    ("OpenPI", "code/training_and_evaluation/openpi", "VLA training, evaluation, and analysis"),
+    ("OpenPI + NC", "code/training_and_evaluation/openpi/nc_regularization", "NC-regularized π₀-FAST training release"),
     ("OpenVLA", "code/training_and_evaluation/openvla", "VLA training, evaluation, and analysis"),
     ("BAKU", "code/training_and_evaluation/baku", "Multitask policy training and analysis"),
     ("VQ-BeT", "code/training_and_evaluation/vqbet", "Action-token policy training and analysis"),
@@ -39,6 +40,14 @@ def list_workflows() -> int:
 def check_release() -> int:
     required = [
         ROOT / "README.md",
+        TRAINING_ROOT / "openpi/README.md",
+        OPENPI_NC_ROOT / "README.md",
+        OPENPI_NC_ROOT / "pyproject.toml",
+        OPENPI_NC_ROOT / "scripts/train.py",
+        OPENPI_NC_ROOT / "src/openpi/models/pi0_fast.py",
+        OPENPI_NC_ROOT / "src/openpi/models/pi0_fast_nc_test.py",
+        OPENPI_NC_ROOT / "src/openpi/models/tokenizer.py",
+        OPENPI_NC_ROOT / "src/openpi/transforms.py",
         DIFFUSION_ROOT / "README.md",
         DIFFUSION_ROOT / "train.py",
         DIFFUSION_ROOT / "nc_dp/action_groups.py",
@@ -53,7 +62,7 @@ def check_release() -> int:
         for path in missing:
             print(f"  - {path}", file=sys.stderr)
         return 1
-    print("Release check passed: model workflows and diffusion-policy release are present.")
+    print("Release check passed: model workflows and both NC training releases are present.")
     return 0
 
 
@@ -64,6 +73,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command")
     subparsers.add_parser("list", help="show the model workflow map")
     subparsers.add_parser("check", help="validate the release structure")
+    subparsers.add_parser("test-openpi", help="run focused OpenPI NC tests with uv")
     subparsers.add_parser("test-diffusion", help="run NC diffusion-policy unit tests")
 
     figure = subparsers.add_parser("figure6", help="regenerate Figure 6 panels b-d")
@@ -71,6 +81,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     train = subparsers.add_parser("train-diffusion", help="invoke the diffusion-policy trainer")
     train.add_argument("args", nargs=argparse.REMAINDER, help="arguments forwarded to train.py")
+
+    train_openpi = subparsers.add_parser("train-openpi", help="invoke OpenPI training with uv")
+    train_openpi.add_argument("args", nargs=argparse.REMAINDER, help="arguments forwarded to scripts/train.py")
     return parser
 
 
@@ -86,6 +99,18 @@ def main(argv: list[str] | None = None) -> int:
         return list_workflows()
     if args.command == "check":
         return check_release()
+    if args.command == "test-openpi":
+        return run(
+            [
+                "uv",
+                "run",
+                "pytest",
+                "src/openpi/models/pi0_fast_nc_test.py",
+                "src/openpi/models/tokenizer_test.py",
+                "src/openpi/transforms_test.py",
+            ],
+            cwd=OPENPI_NC_ROOT,
+        )
     if args.command == "test-diffusion":
         return run([sys.executable, "-m", "pytest"], cwd=DIFFUSION_ROOT)
     if args.command == "figure6":
@@ -98,6 +123,11 @@ def main(argv: list[str] | None = None) -> int:
         if not forwarded:
             parser.error("train-diffusion requires arguments for train.py; see the diffusion README")
         return run([sys.executable, "train.py", *forwarded], cwd=DIFFUSION_ROOT)
+    if args.command == "train-openpi":
+        forwarded = args.args[1:] if args.args[:1] == ["--"] else args.args
+        if not forwarded:
+            parser.error("train-openpi requires arguments for scripts/train.py; see the OpenPI NC README")
+        return run(["uv", "run", "scripts/train.py", *forwarded], cwd=OPENPI_NC_ROOT)
     parser.print_help()
     return 2
 
